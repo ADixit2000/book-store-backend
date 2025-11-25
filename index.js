@@ -17,6 +17,10 @@ app.use(
   })
 );
 
+app.get("/", (req, res) => {
+  res.send("Welcome to Book Store Backend");
+});
+
 //routes
 const bookRoutes = require("./src/books/book.route");
 const orderRoutes = require("./src/orders/order.route");
@@ -29,13 +33,8 @@ app.use("/api/auth", userRoutes);
 app.use("/api/admin", adminRoutes);
 
 //database connection)
-
 async function main() {
   await mongoose.connect(process.env.DB_URL);
-  app.use("/", (req, res) => {
-    res.send("Welcome to Book Store Backend");
-  });
-  // use `await mongoose.connect('mongodb://user:password@127.0.0.1:27017/test');` if your database has auth enabled
 }
 
 main()
@@ -45,3 +44,5 @@ main()
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });
+
+module.exports = app;
